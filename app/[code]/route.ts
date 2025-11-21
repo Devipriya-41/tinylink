@@ -5,20 +5,18 @@ import { links } from "@/db/schema";
 import { eq } from "drizzle-orm";
 
 interface RouteParams {
-  params: Promise<{ code: string }>; // ✅ Promise in Next.js 15
+  params: Promise<{ code: string }>; 
 }
 
 export async function GET(request: NextRequest, { params }: RouteParams) {
   try {
-    const { code } = await params; // ✅ Await the params
-
+    const { code } = await params;
     const link = await db.select().from(links).where(eq(links.code, code));
 
     if (link.length === 0) {
       return NextResponse.json({ error: "Not found" }, { status: 404 });
     }
 
-    // Update click count and last clicked
     await db
       .update(links)
       .set({
